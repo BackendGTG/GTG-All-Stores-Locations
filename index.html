@@ -1,400 +1,315 @@
 
-<style>
-  #gtg-store-locator {
-    --gtg-primary: #b71920;
-    --gtg-dark: #222222;
-    --gtg-muted: #666666;
-    --gtg-bg: #fff9f2;
-    --gtg-border: #e5e5e5;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good To Go | Store Locations</title>
 
-    width: 100%;
-    padding: 30px 15px;
-    background-color: var(--gtg-bg);
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--gtg-dark);
-    line-height: 1.6;
-  }
-
-  #gtg-store-locator,
-  #gtg-store-locator * {
-    box-sizing: border-box;
-  }
-
-  #gtg-store-locator .gtg-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  #gtg-store-locator .gtg-heading {
-    font-size: 32px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--gtg-primary);
-    margin: 0 0 10px;
-    line-height: 1.3;
-  }
-
-  #gtg-store-locator .gtg-description {
-    font-size: 16px;
-    text-align: center;
-    color: var(--gtg-muted);
-    margin: 0 0 30px;
-  }
-
-  #gtg-store-locator .gtg-region {
-    margin-bottom: 35px;
-  }
-
-  #gtg-store-locator .gtg-region-title {
-    font-size: 23px;
-    font-weight: 700;
-    color: var(--gtg-dark);
-    border-left: 5px solid var(--gtg-primary);
-    padding-left: 12px;
-    margin: 0 0 20px;
-  }
-
-  #gtg-store-locator .gtg-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  #gtg-store-locator .gtg-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    background-color: #ffffff;
-    border: 1px solid var(--gtg-border);
-    border-radius: 12px;
-    padding: 22px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.2s ease;
-  }
-
-  #gtg-store-locator .gtg-card:hover {
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
-  }
-
-  #gtg-store-locator .gtg-store-name {
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--gtg-primary);
-    margin: 0 0 10px;
-    line-height: 1.4;
-  }
-
-  #gtg-store-locator .gtg-address {
-    font-size: 14px;
-    color: var(--gtg-muted);
-    margin: 0 0 12px;
-    overflow-wrap: anywhere;
-  }
-
-  #gtg-store-locator .gtg-phone {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 0 0 18px;
-  }
-
-  #gtg-store-locator .gtg-phone a {
-    color: var(--gtg-dark);
-    text-decoration: none;
-  }
-
-  #gtg-store-locator .gtg-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: auto;
-  }
-
-  #gtg-store-locator .gtg-btn {
-    display: inline-block;
-    flex: 1 1 120px;
-    padding: 10px 12px;
-    border: 1px solid var(--gtg-primary);
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    line-height: 1.5;
-    transition: background-color 0.2s ease;
-  }
-
-  #gtg-store-locator .gtg-call {
-    background-color: var(--gtg-primary);
-    color: #ffffff;
-  }
-
-  #gtg-store-locator .gtg-call:hover {
-    background-color: #921218;
-    color: #ffffff;
-  }
-
-  #gtg-store-locator .gtg-map {
-    background-color: #ffffff;
-    color: var(--gtg-primary);
-  }
-
-  #gtg-store-locator .gtg-map:hover {
-    background-color: #fff0ed;
-    color: var(--gtg-primary);
-  }
-
-  #gtg-store-locator a:focus-visible {
-    outline: 3px solid #222222;
-    outline-offset: 3px;
-  }
-
-  @media screen and (max-width: 767px) {
-    #gtg-store-locator {
-      padding: 20px 12px;
+  <style>
+    :root {
+      --bg: #f7f7f7;
+      --primary: #0073e6;
+      --text-dark: #111;
+      --text-light: #666;
+      --card-bg: #fff;
+      --border: #ddd;
     }
 
-    #gtg-store-locator .gtg-heading {
-      font-size: 25px;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    #gtg-store-locator .gtg-region-title {
-      font-size: 20px;
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding: 2rem 1rem;
     }
 
-    #gtg-store-locator .gtg-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 15px;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
     }
 
-    #gtg-store-locator .gtg-card {
-      padding: 18px;
+    h1 {
+      font-size: 2.25rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
     }
-  }
-</style>
 
-<section id="gtg-store-locator">
-  <div class="gtg-container">
+    p.description {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
 
-    <h1 class="gtg-heading">
-      Good To Go Store Locations
-    </h1>
+    .region {
+      margin-top: 2.5rem;
+    }
 
-    <p class="gtg-description">
-      Find your nearest Good To Go Fresh Meat Store.
-      Premium Chicken, Mutton, Fish, Seafood and Ready-to-Eat Products.
+    .region-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .store {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.2s;
+      overflow-wrap: break-word;
+    }
+
+    .store:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .store strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .store a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .store a:hover {
+      text-decoration: underline;
+    }
+
+    .store span {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .region-title {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>All Good To Go Store Locations</h1>
+
+    <p class="description">
+      Find your nearest Good To Go store
     </p>
 
-    <!-- DELHI STORES -->
+    <!-- Delhi Stores -->
 
-    <section class="gtg-region">
-      <h2 class="gtg-region-title">Delhi</h2>
+    <div class="region">
 
-      <div class="gtg-grid">
+      <div class="region-title">Delhi</div>
 
-        <!-- East Patel Nagar -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">East Patel Nagar</h3>
-          <p class="gtg-address">
-            Shop No. 7, 29/1, East Patel Nagar, New Delhi
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919310904443">9310904443</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919310904443">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.google.com/?q=28.64589,77.17414"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
+      <!-- East Patel Nagar -->
 
-        <!-- Punjabi Bagh -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Punjabi Bagh</h3>
-          <p class="gtg-address">
-            Shop No. 17, Road No. 17, Punjabi Bagh Extension,
-            New Delhi
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919350003135">9350003135</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919350003135">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.google.com/?q=28.66572,77.12139"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
+      <div class="store">
+        <strong>East Patel Nagar</strong>
 
-        <!-- Chhatarpur -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Chhatarpur Enclave</h3>
-          <p class="gtg-address">
-            Shop No. D-45, Chhatarpur Enclave Phase 1,
-            New Delhi - 110074
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919266732260">9266732260</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919266732260">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.app.goo.gl/U2i5tB4UdKP4qMzS7"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
+        <a href="https://maps.google.com/?q=28.64589,77.17414"
+           target="_blank"
+           rel="noopener noreferrer">
+          SHOP NO. 7, 29/1, EAST PATEL NAGAR, NEW DELHI
+        </a>
 
-        <!-- Rohini -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Rohini Sector 15</h3>
-          <p class="gtg-address">
-            MPC Ventures, C-1/25, Sector 15, Manav Chowk,
-            Rohini, Delhi - 110089
-            (Adjacent to Manmeet Property Campus)
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+917838767667">7838767667</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+917838767667">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.google.com/?q=28.7319,77.1340"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
-
+        <span>
+          📞 <a href="tel:+919310904443">9310904443</a>
+        </span>
       </div>
-    </section>
 
-    <!-- UTTAR PRADESH STORES -->
+      <!-- Punjabi Bagh -->
 
-    <section class="gtg-region">
-      <h2 class="gtg-region-title">Uttar Pradesh</h2>
+      <div class="store">
+        <strong>Punjabi Bagh</strong>
 
-      <div class="gtg-grid">
+        <a href="https://maps.google.com/?q=28.66572,77.12139"
+           target="_blank"
+           rel="noopener noreferrer">
+          SHOP NO. 17, ROAD NO. 17, PUNJABI BAGH EXTENSION,
+          NEW DELHI
+        </a>
 
-        <!-- Gaur City 2 -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Gaur City 2, Greater Noida</h3>
-          <p class="gtg-address">
-            LG-23, Lower Ground Floor, Gaurs Galleria Road,
-            Sector 16C, Gaur City 2, Greater Noida,
-            Uttar Pradesh - 201009
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919311133855">9311133855</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919311133855">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.app.goo.gl/q8FQpvzsPTHUCoPo9"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
-
+        <span>
+          📞 <a href="tel:+919350003135">9350003135</a>
+        </span>
       </div>
-    </section>
 
-    <!-- HARYANA STORES -->
+      <!-- Chhatarpur -->
 
-    <section class="gtg-region">
-      <h2 class="gtg-region-title">Haryana</h2>
+      <div class="store">
+        <strong>Chhatarpur</strong>
 
-      <div class="gtg-grid">
+        <a href="https://maps.app.goo.gl/U2i5tB4UdKP4qMzS7"
+           target="_blank"
+           rel="noopener noreferrer">
+          SHOP NO. D-45, CHHATARPUR ENCLAVE 1,
+          NEW DELHI - 110074
+        </a>
 
-        <!-- Vyapar Kendra -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Vyapar Kendra, Gurugram</h3>
-          <p class="gtg-address">
-            Shop No. 135, Ground Floor, Sushant Vyapar Kendra,
-            Gurugram, Haryana - 122022
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919350023335">9350023335</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919350023335">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.google.com/?q=28.46006,77.08328"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
-
-        <!-- Tulip Lemon -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Tulip Lemon, Sector 69</h3>
-          <p class="gtg-address">
-            Shop No. 21, Tulip Lemon, Sector 69,
-            Gurugram, Haryana
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919821883381">9821883381</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919821883381">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.google.com/?q=28.39453,77.03186"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
-
-        <!-- Faridabad -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">Faridabad Sector 89</h3>
-          <p class="gtg-address">
-            Shop No. 1, Ground Floor, Adore Samridhi,
-            Greater Faridabad, Ferrous City, Phase 1,
-            Sector 89, Haryana - 121014
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919718998989">9718998989</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919718998989">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.app.goo.gl/cCtXKMkYd4iqoM3p9"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
-
-        <!-- Panchkula -->
-        <article class="gtg-card">
-          <h3 class="gtg-store-name">DLF Valley, Panchkula</h3>
-          <p class="gtg-address">
-            SCO 22, GF, THE BAZAAR, DLF VALLEY, PANCHKULA
-          </p>
-          <p class="gtg-phone">
-            Phone: <a href="tel:+919056821076">9056821076</a>
-          </p>
-          <div class="gtg-actions">
-            <a class="gtg-btn gtg-call"
-               href="tel:+919056821076">Call Store</a>
-            <a class="gtg-btn gtg-map"
-               href="https://maps.app.goo.gl/suR4ddwkZbqyaxFA8"
-               target="_blank"
-               rel="noopener noreferrer">Get Directions</a>
-          </div>
-        </article>
-
+        <span>
+          📞 <a href="tel:+919266732260">9266732260</a>
+        </span>
       </div>
-    </section>
+
+      <!-- Rohini Sector 15 -->
+
+      <div class="store">
+        <strong>Rohini Sector 15</strong>
+
+        <a href="https://maps.google.com/?q=28.7319,77.1340"
+           target="_blank"
+           rel="noopener noreferrer">
+          MPC VENTURES, C-1/25, SECTOR 15, MANAV CHOWK,
+          ROHINI, DELHI - 110089
+          (ADJ. MANMEET PROPERTY CAMPUS)
+        </a>
+
+        <span>
+          📞 <a href="tel:+917838767667">7838767667</a>
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Uttar Pradesh Stores -->
+
+    <div class="region">
+
+      <div class="region-title">Uttar Pradesh</div>
+
+      <!-- Gaur City 2 -->
+
+      <div class="store">
+        <strong>Gaur City 2, Greater Noida</strong>
+
+        <a href="https://maps.app.goo.gl/q8FQpvzsPTHUCoPo9"
+           target="_blank"
+           rel="noopener noreferrer">
+          LOWER GROUND, LG-23, MARKET, GAURS GALLERIA ROAD,
+          SECTOR 16C, GAUR CITY 2, GREATER NOIDA,
+          GHAZIABAD, UTTAR PRADESH - 201009
+        </a>
+
+        <span>
+          📞 <a href="tel:+919311133855">9311133855</a>
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Haryana Stores -->
+
+    <div class="region">
+
+      <div class="region-title">Haryana</div>
+
+      <!-- Vyapar Kendra Gurgaon -->
+
+      <div class="store">
+        <strong>Vyapar Kendra Gurgaon</strong>
+
+        <a href="https://maps.google.com/?q=28.46006,77.08328"
+           target="_blank"
+           rel="noopener noreferrer">
+          SHOP NO. 135, GROUND FLOOR,
+          SUSHANT VYAPAR KENDRA,
+          GURUGRAM - 122022
+        </a>
+
+        <span>
+          📞 <a href="tel:+919350023335">9350023335</a>
+        </span>
+      </div>
+
+      <!-- Tulip Lemon Gurgaon -->
+
+      <div class="store">
+        <strong>Tulip Lemon Gurgaon</strong>
+
+        <a href="https://maps.google.com/?q=28.39453,77.03186"
+           target="_blank"
+           rel="noopener noreferrer">
+          TULIP LEMON, SHOP NO. 21,
+          SECTOR 69, GURUGRAM
+        </a>
+
+        <span>
+          📞 <a href="tel:+919821883381">9821883381</a>
+        </span>
+      </div>
+
+      <!-- Faridabad Sector 89 -->
+
+      <div class="store">
+        <strong>Faridabad Sector 89</strong>
+
+        <a href="https://maps.app.goo.gl/cCtXKMkYd4iqoM3p9"
+           target="_blank"
+           rel="noopener noreferrer">
+          GROUND FLOOR, ADORE SAMRIDHI, SHOP NO. 1,
+          GREATER, FERROUS CITY, PHASE 1,
+          SECTOR 89, FARIDABAD, HARYANA - 121014
+        </a>
+
+        <span>
+          📞 <a href="tel:+919718998989">9718998989</a>
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Panchkula Stores - Haryana -->
+
+    <div class="region">
+
+      <div class="region-title">Panchkula</div>
+
+      <!-- Panchkula Store -->
+
+      <div class="store">
+        <strong>Panchkula Store, Haryana</strong>
+
+        <a href="https://maps.app.goo.gl/suR4ddwkZbqyaxFA8"
+           target="_blank"
+           rel="noopener noreferrer">
+          PKUC COMPLEX, S.C.O. 22, GROUND FLOOR,
+          DLF VALLEY MARKET, PANCHKULA,
+          HARYANA - 134105
+        </a>
+
+        <span>
+          📞 <a href="tel:+919056821076">9056821076</a>
+        </span>
+      </div>
+
+    </div>
 
   </div>
-</section>
+
+</body>
+</html>
